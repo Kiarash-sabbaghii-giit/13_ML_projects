@@ -1,0 +1,28 @@
+{% load static %}
+<div class="carousel" id="heroCarousel">
+  <div class="carousel-viewport">
+    <div class="carousel-track" id="carouselTrack">
+      {% for i in "123456789"|make_list %}
+        <div class="carousel-slide">
+          <img src="{% static 'img/carousel/' %}{{ i }}.png" alt="Showcase {{ i }}">
+        </div>
+      {% endfor %}
+      <div class="carousel-slide">
+        <img src="{% static 'img/carousel/10.png' %}" alt="Showcase 10">
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-btn prev" id="carouselPrev" aria-label="Previous">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </button>
+  <button class="carousel-btn next" id="carouselNext" aria-label="Next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  </button>
+
+  <div class="carousel-dots" id="carouselDots"></div>
+</div>

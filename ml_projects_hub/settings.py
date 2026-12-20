@@ -1,11 +1,28 @@
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
+# مسیر BASE_DIR
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-plk35rv7zxl=uaxn3$(i!$y=yg-z@6*@sn^_xa=7dsov=7+(u_'
+# بارگذاری .env از ریشه‌ی پروژه
+load_dotenv(BASE_DIR / '.env')
 
-DEBUG = True
-ALLOWED_HOSTS = ['*']
+# خواندن مقادیر با fallback امن
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    raise RuntimeError(
+        "DJANGO_SECRET_KEY is missing! "
+        "Create a .env file in the project root and add DJANGO_SECRET_KEY=..."
+    )
+
+DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() in ('true', '1', 'yes')
+
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    if h.strip()
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -81,5 +98,5 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/accounts/login/'
-LOGIN_REDIRECT_URL = '/dashboard/'
+LOGIN_REDIRECT_URL = '/'              # ← به جای '/dashboard/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'

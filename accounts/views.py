@@ -6,14 +6,14 @@ from .forms import RegisterForm, LoginForm
 
 def register_view(request):
     if request.user.is_authenticated:
-        return redirect('core:dashboard')
+        return redirect('core:home')
     if request.method == 'POST':
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user)
-            messages.success(request, f"Welcome {user.username}! 🎉")
-            return redirect('core:dashboard')
+            messages.success(request, f"Welcome {user.username}!")
+            return redirect('core:home')
         else:
             messages.error(request, "Please fix errors below.")
     else:
@@ -23,7 +23,7 @@ def register_view(request):
 
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect('core:dashboard')
+        return redirect('core:home')
     if request.method == 'POST':
         form = LoginForm(request, data=request.POST)
         if form.is_valid():
@@ -32,7 +32,7 @@ def login_view(request):
             user = authenticate(request, username=username, password=password)
             if user is not None:
                 login(request, user)
-                return redirect('core:dashboard')
+                return redirect('core:home')
         messages.error(request, "Invalid username or password")
     else:
         form = LoginForm()

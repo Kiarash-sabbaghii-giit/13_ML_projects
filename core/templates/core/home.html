@@ -1,89 +1,16 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block body_class %}landing-body{% endblock %}
-{% block title %}ML Hub — 100 ML & DL Projects{% endblock %}
+{% block title %}ML Hub — 100 ML &amp; DL Projects{% endblock %}
+{% block body_class %}home-body{% endblock %}
 
 {% block public_content %}
-<div class="landing-wrapper">
-  <div class="glass-card hero-card">
+  {% include 'partials/home_content.html' %}
+{% endblock %}
 
-    <div class="pill-badge">
-      <span class="pulse-dot"></span>
-      1 = 100 · MACHINE LEARNING &amp; DEEP LEARNING
-    </div>
-
-    <h1 class="hero-title">
-      <span class="gradient-text">One Hub.</span><br>
-      <span class="gradient-text-2">Hundred Models.</span>
-    </h1>
-
-    <p class="hero-subtitle">
-      A single Django-powered platform showcasing <b>100 hands-on ML &amp; DL projects</b> —
-      from classic Iris classification to neural networks.
-    </p>
-
-    <!-- کاروسل ۱۰ عکسی به سبک نوار کاست -->
-    <div class="carousel" id="heroCarousel">
-      <div class="carousel-viewport">
-        <div class="carousel-track" id="carouselTrack">
-          {% for i in "123456789"|make_list %}
-            <div class="carousel-slide">
-              <img src="{% static 'img/carousel/' %}{{ i }}.png" alt="Project {{ i }}">
-            </div>
-          {% endfor %}
-          <div class="carousel-slide">
-            <img src="{% static 'img/carousel/10.png' %}" alt="Project 10">
-          </div>
-        </div>
-      </div>
-
-      <button class="carousel-btn prev" id="carouselPrev" aria-label="Previous">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M15 18l-6-6 6-6"/>
-        </svg>
-      </button>
-      <button class="carousel-btn next" id="carouselNext" aria-label="Next">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M9 18l6-6-6-6"/>
-        </svg>
-      </button>
-
-      <div class="carousel-dots" id="carouselDots"></div>
-    </div>
-
-    <!-- آنالیز/آمار -->
-    <div class="stats-row">
-      <div class="stat">
-        <div class="stat-value" data-count="100">0</div>
-        <div class="stat-label">PROJECTS</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value" data-count="60">0</div>
-        <div class="stat-label">FPS · CANVAS</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value" data-count="3">0</div>
-        <div class="stat-label">MODELS IN PROJECT 1</div>
-      </div>
-    </div>
-
-    <div class="hero-actions">
-      <a href="{% url 'accounts:login' %}" class="btn-primary">
-        <svg width="16" height="16" style="margin-right:6px"><use href="#icon-rocket"/></svg>
-        Enter the Hub
-      </a>
-      <a href="{% url 'accounts:register' %}" class="btn-ghost">Create Account</a>
-      <button class="btn-ghost" id="toggleAnim">Pause Animation</button>
-    </div>
-
-    <div class="hero-footer">
-      <span>Canvas 2D</span> • <span>Particle System</span> • <span>GPU Accelerated</span> • <span>Django + SQLite</span>
-    </div>
-  </div>
-</div>
+{% block content %}
+  {% include 'partials/home_content.html' %}
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/dashboard.js' %}"></script>
-<script src="{% static 'js/carousel.js' %}"></script>
 {% endblock %}

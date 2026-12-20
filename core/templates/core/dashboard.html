@@ -11,7 +11,6 @@
   <p>Select a project from the sidebar or the grid below to start.</p>
 </div>
 
-<!-- آمار -->
 <div class="stats-row" style="justify-content:flex-start; gap:32px; margin-bottom:28px;">
   <div class="stat" style="text-align:left;">
     <div class="stat-value">{{ total_predictions|default:"0" }}</div>
@@ -27,7 +26,6 @@
   </div>
 </div>
 
-<!-- گرید پروژه‌ها -->
 <div class="project-grid">
   {% for p in PROJECTS %}
     <a href="{% if p.available %}{% url p.url_name %}{% else %}#{% endif %}"

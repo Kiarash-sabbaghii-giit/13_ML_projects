@@ -1,0 +1,169 @@
+{% load static %}
+<div class="landing-wrapper home-with-sidebar">
+
+  <!-- ===== HERO ===== -->
+  <section class="glass-card hero-card hero-glow">
+
+    <div class="pill-badge">
+      <span class="pulse-dot"></span>
+      1 = 100 · MACHINE LEARNING · DEEP LEARNING · NLP
+    </div>
+
+    <h1 class="hero-title">
+      <span class="gradient-text shimmer">One Hub.</span><br>
+      <span class="gradient-text-2 shimmer">Hundred Models.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      A single Django-powered platform showcasing <b>100 hands-on projects</b> across
+      <b>Machine Learning</b>, <b>Deep Learning</b>, <b>Natural Language Processing</b>,
+      Computer Vision and Data Science — from classic Iris classification to neural
+      networks and transformers. Each project ships with a production-ready model,
+      an interactive UI, and a full notebook pipeline.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-value" data-count="100">0</div>
+        <div class="stat-label">PROJECTS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" data-count="4">0</div>
+        <div class="stat-label">DOMAINS · ML / DL / NLP / CV</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" data-count="3">0</div>
+        <div class="stat-label">MODELS IN PROJECT 1</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      {% if user.is_authenticated %}
+        <a href="{% url 'core:dashboard' %}" class="btn-primary btn-glow">
+          <svg width="16" height="16" style="margin-right:6px"><use href="#icon-rocket"/></svg>
+          Enter Dashboard
+        </a>
+        <a href="{% url 'iris:index' %}" class="btn-ghost">Open Project 01</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn-primary btn-glow">
+          <svg width="16" height="16" style="margin-right:6px"><use href="#icon-rocket"/></svg>
+          Enter the Hub
+        </a>
+        <a href="{% url 'accounts:register' %}" class="btn-ghost">Create Account</a>
+      {% endif %}
+      <button class="btn-ghost" id="toggleAnim">Pause Animation</button>
+    </div>
+
+    <div class="hero-footer">
+      <span>Canvas 2D</span> • <span>Particle System</span> • <span>GPU Accelerated</span> • <span>Django + SQLite</span>
+    </div>
+  </section>
+
+  <!-- ===== DOMAINS ===== -->
+  <section class="section-block">
+    <div class="section-head">
+      <div class="pill-badge">
+        <span class="pulse-dot"></span> WHAT'S INSIDE
+      </div>
+      <h2 class="section-title">Four Domains. One Platform.</h2>
+      <p class="section-sub">
+        Every project is curated, documented and deployable — covering the full spectrum of modern AI.
+      </p>
+    </div>
+
+    <div class="domain-grid">
+      <div class="glass-card domain-card" style="animation-delay:.05s">
+        <div class="domain-icon">
+          <svg width="24" height="24"><use href="#icon-chart"/></svg>
+        </div>
+        <h3>Machine Learning</h3>
+        <p>Classic supervised &amp; unsupervised algorithms — regression, clustering, ensembles.</p>
+        <span class="tag">30+ projects</span>
+      </div>
+
+      <div class="glass-card domain-card" style="animation-delay:.12s">
+        <div class="domain-icon">
+          <svg width="24" height="24"><use href="#icon-brain"/></svg>
+        </div>
+        <h3>Deep Learning</h3>
+        <p>Neural networks, CNNs, RNNs, transformers and generative models.</p>
+        <span class="tag">25+ projects</span>
+      </div>
+
+      <div class="glass-card domain-card" style="animation-delay:.19s">
+        <div class="domain-icon">
+          <svg width="24" height="24"><use href="#icon-info"/></svg>
+        </div>
+        <h3>Natural Language Processing</h3>
+        <p>Text classification, sentiment analysis, embeddings, LLM-powered apps.</p>
+        <span class="tag">25+ projects</span>
+      </div>
+
+      <div class="glass-card domain-card" style="animation-delay:.26s">
+        <div class="domain-icon">
+          <svg width="24" height="24"><use href="#icon-check"/></svg>
+        </div>
+        <h3>Computer Vision</h3>
+        <p>Image classification, object detection, segmentation and OCR.</p>
+        <span class="tag">20+ projects</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section-block">
+    <div class="section-head">
+      <div class="pill-badge">
+        <span class="pulse-dot"></span> HOW IT WORKS
+      </div>
+      <h2 class="section-title">Three Steps. Infinite Possibilities.</h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="glass-card step-card" style="animation-delay:.05s">
+        <div class="step-number">01</div>
+        <h3>Explore</h3>
+        <p>Pick a project from the sidebar — each one comes with an interactive UI and live inference.</p>
+      </div>
+      <div class="glass-card step-card" style="animation-delay:.15s">
+        <div class="step-number">02</div>
+        <h3>Test</h3>
+        <p>Enter your own features, compare model predictions and inspect confidence scores.</p>
+      </div>
+      <div class="glass-card step-card" style="animation-delay:.25s">
+        <div class="step-number">03</div>
+        <h3>Learn</h3>
+        <p>Every project ships with a full notebook: EDA, training, evaluation and model serialization.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee-wrap glass-card">
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Scikit-learn</span><span>•</span>
+        <span>XGBoost</span><span>•</span>
+        <span>TensorFlow</span><span>•</span>
+        <span>PyTorch</span><span>•</span>
+        <span>Hugging Face</span><span>•</span>
+        <span>Pandas</span><span>•</span>
+        <span>NumPy</span><span>•</span>
+        <span>Django</span><span>•</span>
+        <span>SQLite</span><span>•</span>
+        <span>Joblib</span><span>•</span>
+        <span>Scikit-learn</span><span>•</span>
+        <span>XGBoost</span><span>•</span>
+        <span>TensorFlow</span><span>•</span>
+        <span>PyTorch</span><span>•</span>
+        <span>Hugging Face</span><span>•</span>
+        <span>Pandas</span><span>•</span>
+        <span>NumPy</span><span>•</span>
+        <span>Django</span><span>•</span>
+        <span>SQLite</span><span>•</span>
+        <span>Joblib</span><span>•</span>
+      </div>
+    </div>
+  </div>
+
+</div>
