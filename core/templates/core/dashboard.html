@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard — ML Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> WORKSPACE
+  </div>
+  <h1>Welcome back, {{ user.username }}</h1>
+  <p>Select a project from the sidebar or the grid below to start.</p>
+</div>
+
+<!-- آمار -->
+<div class="stats-row" style="justify-content:flex-start; gap:32px; margin-bottom:28px;">
+  <div class="stat" style="text-align:left;">
+    <div class="stat-value">{{ total_predictions|default:"0" }}</div>
+    <div class="stat-label">TOTAL PREDICTIONS</div>
+  </div>
+  <div class="stat" style="text-align:left;">
+    <div class="stat-value">{{ projects_count|default:"1" }}</div>
+    <div class="stat-label">ACTIVE PROJECTS</div>
+  </div>
+  <div class="stat" style="text-align:left;">
+    <div class="stat-value">3</div>
+    <div class="stat-label">MODELS IN PROJECT 1</div>
+  </div>
+</div>
+
+<!-- گرید پروژه‌ها -->
+<div class="project-grid">
+  {% for p in PROJECTS %}
+    <a href="{% if p.available %}{% url p.url_name %}{% else %}#{% endif %}"
+       class="glass-card project-card {% if not p.available %}disabled{% endif %}">
+      <div class="project-icon">
+        <svg width="22" height="22"><use href="#icon-{{ p.icon_key }}"/></svg>
+      </div>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.name_fa }}</p>
+      {% if not p.available %}
+        <span class="pill-badge small">Coming Soon</span>
+      {% else %}
+        <span class="tag" style="margin-top:8px;">Available</span>
+      {% endif %}
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}

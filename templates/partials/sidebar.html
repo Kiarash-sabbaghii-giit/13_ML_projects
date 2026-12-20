@@ -1,0 +1,51 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="{% url 'core:home' %}" class="brand" title="Go to home">
+      <span class="brand-icon">
+        <svg width="18" height="18"><use href="#icon-brain"/></svg>
+      </span>
+      <div class="brand-text">
+        <div class="brand-title">ML Hub</div>
+        <div class="brand-sub">100 Projects</div>
+      </div>
+    </a>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+      <svg width="18" height="18"><use href="#icon-menu"/></svg>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">PROJECTS</div>
+    {% for p in PROJECTS %}
+      <a href="{% if p.available %}{% url p.url_name %}{% else %}#{% endif %}"
+         class="nav-item {% if request.resolver_match.namespace == p.slug %}active{% endif %} {% if not p.available %}disabled{% endif %}"
+         title="{{ p.name }}">
+        <span class="nav-icon">
+          <svg width="16" height="16"><use href="#icon-{{ p.icon_key }}"/></svg>
+        </span>
+        <span class="nav-text">{{ p.name }}</span>
+        {% if not p.available %}<span class="nav-badge">soon</span>{% endif %}
+      </a>
+    {% endfor %}
+
+    <div class="nav-section-title" style="margin-top: 24px;">ACCOUNT</div>
+    <a href="{% url 'core:dashboard' %}" class="nav-item" title="Dashboard">
+      <span class="nav-icon"><svg width="16" height="16"><use href="#icon-dashboard"/></svg></span>
+      <span class="nav-text">Dashboard</span>
+    </a>
+    <a href="{% url 'accounts:logout' %}" class="nav-item" title="Logout">
+      <span class="nav-icon"><svg width="16" height="16"><use href="#icon-logout"/></svg></span>
+      <span class="nav-text">Logout</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-chip">
+      <div class="user-avatar">{{ user.username|first|upper }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ user.username }}</div>
+        <div class="user-role">ML Engineer</div>
+      </div>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Iris Classification — ML Hub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> PROJECT 01 · CLASSIFICATION
+  </div>
+  <h1>Iris Species Classification</h1>
+  <p>Predict Iris flower species with three classical ML models — live in your browser.</p>
+</div>
+
+<!-- ===== About Project ===== -->
+<div class="glass-card about-card">
+  <div class="about-header">
+    <div class="about-icon"><svg width="20" height="20"><use href="#icon-info"/></svg></div>
+    <h3>About This Project</h3>
+  </div>
+  <p class="about-text">
+    The <b>Iris dataset</b> is one of the most iconic benchmarks in machine learning
+    (Fisher, 1936). It contains <b>150 samples</b> from three Iris species —
+    <i>setosa</i>, <i>versicolor</i>, and <i>virginica</i> — each described by four
+    morphometric features: sepal length, sepal width, petal length and petal width.
+  </p>
+  <p class="about-text">
+    In this project we train and compare <b>three classification models</b>:
+    K-Nearest Neighbors (k=5), Multiclass Logistic Regression, and XGBoost —
+    all on <b>unscaled features</b> to highlight the sensitivity of distance-based
+    algorithms. The notebook documents the full pipeline: data loading, exploratory
+    analysis (shape, dtypes, missing values, duplicates, class balance),
+    visualizations (pairplot, heatmap, boxplots), train/test split,
+    cross-validation, learning curves and confusion matrices.
+  </p>
+  <div class="about-badges">
+    <span class="tag">Dataset · 150 rows × 4 features</span>
+    <span class="tag">Classes · 3 (balanced 50/50/50)</span>
+    <span class="tag">Task · Multiclass Classification</span>
+    <span class="tag">Models · KNN · Logistic · XGBoost</span>
+  </div>
+</div>
+
+<!-- ===== Predict + Result ===== -->
+<div class="iris-layout">
+  <div class="glass-card iris-form-card">
+    <h3>Feature Input</h3>
+    <form id="predictForm">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Sepal Length (cm)</label>
+          <input type="number" step="0.1" name="sepal_length" value="5.1" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Sepal Width (cm)</label>
+          <input type="number" step="0.1" name="sepal_width" value="3.5" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Petal Length (cm)</label>
+          <input type="number" step="0.1" name="petal_length" value="1.4" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Petal Width (cm)</label>
+          <input type="number" step="0.1" name="petal_width" value="0.2" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="model-picker">
+          {% for m in models %}
+            <label class="model-option">
+              <input type="radio" name="model" value="{{ m.key }}" {% if forloop.first %}checked{% endif %}>
+              <span class="model-card">
+                <span class="model-icon"><svg width="22" height="22"><use href="#icon-{{ m.icon_key }}"/></svg></span>
+                <span class="model-name">{{ m.name }}</span>
+                <span class="model-desc">{{ m.desc }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full" id="predictBtn">
+        <span class="btn-label">Run Prediction</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="glass-card iris-result-card">
+    <h3>Prediction Result</h3>
+    <div id="resultBox" class="result-empty">
+      <div class="empty-icon"><svg width="36" height="36"><use href="#icon-flower"/></svg></div>
+      <p>Enter features and run a prediction.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Live History ===== -->
+<div class="glass-card history-card">
+  <div class="history-header">
+    <h3>Recent Predictions</h3>
+    <span class="history-count" id="historyCount">{{ total_predictions }} total</span>
+  </div>
+
+  <div id="historyWrapper">
+    {% if history %}
+      <table class="history-table">
+        <thead>
+          <tr><th>Model</th><th>Features (SL, SW, PL, PW)</th><th>Class</th><th>Time</th></tr>
+        </thead>
+        <tbody id="historyBody">
+          {% for h in history %}
+            <tr>
+              <td><span class="model-chip">{{ h.model_name }}</span></td>
+              <td class="mono">{{ h.sepal_length }} , {{ h.sepal_width }} , {{ h.petal_length }} , {{ h.petal_width }}</td>
+              <td><span class="class-pill">{{ h.predicted_class }}</span></td>
+              <td class="muted-cell">{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" id="emptyHistory">No predictions yet — run your first one above.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/iris.js' %}"></script>
+{% endblock %}
