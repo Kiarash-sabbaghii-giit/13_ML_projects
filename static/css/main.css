@@ -1213,3 +1213,34 @@ body.home-body .hero-card {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(120, 170, 255, 0.3);
 }
+
+/* ===== Diabetes — result/prob variants ===== */
+.danger-result {
+  background: linear-gradient(135deg, rgba(255, 80, 80, 0.15), rgba(200, 40, 100, 0.1));
+  border-color: rgba(255, 80, 80, 0.3);
+}
+.danger-result .icon { color: #ff9c9c; }
+.danger-result .name { color: #ffb3b3; }
+
+.ok-result {
+  background: linear-gradient(135deg, rgba(50, 200, 120, 0.15), rgba(46, 168, 255, 0.1));
+  border-color: rgba(50, 200, 120, 0.3);
+}
+.ok-result .icon { color: #7ee6a6; }
+.ok-result .name { color: #b3f5cf; }
+
+.prob-fill.prob-danger {
+  background: linear-gradient(90deg, #ff6b6b, #d63384);
+}
+.prob-fill.prob-ok {
+  background: linear-gradient(90deg, #2ea8ff, #33d17a);
+}
+
+.class-pill.danger-pill {
+  background: rgba(255, 80, 80, 0.15);
+  color: #ff9c9c;
+}
+.class-pill.ok-pill {
+  background: rgba(50, 200, 120, 0.15);
+  color: #7ee6a6;
+}

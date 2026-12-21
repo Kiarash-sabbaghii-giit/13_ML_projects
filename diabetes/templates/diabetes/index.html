@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Diabetes Prediction — ML Hub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> PROJECT 02 · BINARY CLASSIFICATION
+  </div>
+  <h1>Diabetes Risk Prediction</h1>
+  <p>Enter clinical features — the model scales them internally and predicts diabetes risk.</p>
+</div>
+
+<!-- ===== About Project ===== -->
+<div class="glass-card about-card">
+  <div class="about-header">
+    <div class="about-icon"><svg width="20" height="20"><use href="#icon-info"/></svg></div>
+    <h3>About This Project</h3>
+  </div>
+  <p class="about-text">
+    This project uses the <b>Pima Indians Diabetes Database</b> — a classic medical
+    benchmark containing diagnostic measurements from female patients of Pima Indian
+    heritage. The target is binary: <b>1 = Diabetic</b>, <b>0 = Healthy</b>.
+  </p>
+  <p class="about-text">
+    Eight clinical features are used: <b>Pregnancies</b>, <b>Glucose</b>,
+    <b>BloodPressure</b>, <b>SkinThickness</b>, <b>Insulin</b>, <b>BMI</b>,
+    <b>DiabetesPedigreeFunction</b> and <b>Age</b>. Since medical features live on
+    very different scales, the input is passed through a <b>StandardScaler</b>
+    (mean=0, std=1) <i>behind the scenes</i> before reaching the model — you enter
+    raw values and the server handles normalization.
+  </p>
+  <div class="about-badges">
+    <span class="tag">Dataset · 768 rows × 8 features</span>
+    <span class="tag">Task · Binary Classification</span>
+    <span class="tag">Model · XGBoost (balanced)</span>
+    <span class="tag">Preprocessing · StandardScaler</span>
+  </div>
+</div>
+
+<!-- ===== Predict + Result ===== -->
+<div class="iris-layout">
+  <div class="glass-card iris-form-card">
+    <h3>Clinical Features</h3>
+    <form id="predictForm">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Pregnancies</label>
+          <input type="number" step="1" name="pregnancies" value="2" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Glucose (mg/dL)</label>
+          <input type="number" step="1" name="glucose" value="120" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Blood Pressure (mmHg)</label>
+          <input type="number" step="1" name="blood_pressure" value="70" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Skin Thickness (mm)</label>
+          <input type="number" step="1" name="skin_thickness" value="20" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Insulin (μU/mL)</label>
+          <input type="number" step="1" name="insulin" value="80" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>BMI</label>
+          <input type="number" step="0.1" name="bmi" value="28.5" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Diabetes Pedigree Function</label>
+          <input type="number" step="0.001" name="diabetes_pedigree_function" value="0.5" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" step="1" name="age" value="35" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="model-picker" style="grid-template-columns: 1fr;">
+          {% for m in models %}
+            <label class="model-option">
+              <input type="radio" name="model" value="{{ m.key }}" checked>
+              <span class="model-card">
+                <span class="model-icon"><svg width="22" height="22"><use href="#icon-{{ m.icon_key }}"/></svg></span>
+                <span class="model-name">{{ m.name }}</span>
+                <span class="model-desc">{{ m.desc }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full" id="predictBtn">
+        <span class="btn-label">Run Prediction</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="glass-card iris-result-card">
+    <h3>Prediction Result</h3>
+    <div id="resultBox" class="result-empty">
+      <div class="empty-icon"><svg width="36" height="36"><use href="#icon-heart"/></svg></div>
+      <p>Enter clinical features and run a prediction.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Live History ===== -->
+<div class="glass-card history-card">
+  <div class="history-header">
+    <h3>Recent Predictions</h3>
+    <span class="history-count" id="historyCount">{{ total_predictions }} total</span>
+  </div>
+
+  <div id="historyWrapper">
+    {% if history %}
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Features (Preg, Glu, BP, Skin, Ins, BMI, DPF, Age)</th>
+            <th>Result</th>
+            <th>Prob.</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          {% for h in history %}
+            <tr>
+              <td class="mono">
+                {{ h.pregnancies }}, {{ h.glucose }}, {{ h.blood_pressure }},
+                {{ h.skin_thickness }}, {{ h.insulin }}, {{ h.bmi }},
+                {{ h.diabetes_pedigree_function }}, {{ h.age }}
+              </td>
+              <td>
+                <span class="class-pill {% if h.predicted_label == 'Diabetic' %}danger-pill{% else %}ok-pill{% endif %}">
+                  {{ h.predicted_label }}
+                </span>
+              </td>
+              <td class="mono">
+                {% if h.probability != None %}{% widthratio h.probability 1 100 %}%{% else %}—{% endif %}
+              </td>
+              <td class="muted-cell">{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" id="emptyHistory">No predictions yet — run your first one above.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/diabetes.js' %}"></script>
+{% endblock %}
