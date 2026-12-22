@@ -13,7 +13,15 @@ def projects_list(request):
             'name_fa': 'تشخیص دیابت',
             'slug': 'diabetes',
             'url_name': 'diabetes:index',
-            'icon_key': 'heart',   # ← آیکون جدید
+            'icon_key': 'heart',
+            'available': True,
+        },
+        {
+            'name': 'Spam Detection',
+            'name_fa': 'تشخیص اسپم',
+            'slug': 'spam',
+            'url_name': 'spam:index',
+            'icon_key': 'mail',
             'available': True,
         },
     ]

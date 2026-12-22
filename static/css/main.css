@@ -1244,3 +1244,11 @@ body.home-body .hero-card {
   background: rgba(50, 200, 120, 0.15);
   color: #7ee6a6;
 }
+
+/* Textarea styling */
+textarea.form-input {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
