@@ -24,5 +24,13 @@ def projects_list(request):
             'icon_key': 'mail',
             'available': True,
         },
+        {
+            'name': 'Persian Sentiment',
+            'name_fa': 'تحلیل احساسات فارسی',
+            'slug': 'sentiment',
+            'url_name': 'sentiment:index',
+            'icon_key': 'smile',
+            'available': True,
+        },
     ]
     return {'PROJECTS': projects, 'CURRENT_YEAR': 2025}

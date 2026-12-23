@@ -7,5 +7,6 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('iris/', include('iris.urls')),
     path('diabetes/', include('diabetes.urls')),
-    path('spam/', include('spam.urls')),      # ← جدید
+    path('spam/', include('spam.urls')),
+    path('sentiment/', include('sentiment.urls')),   # ← جدید
 ]

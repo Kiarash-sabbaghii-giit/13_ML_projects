@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Persian Sentiment — ML Hub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> PROJECT 04 · SENTIMENT ANALYSIS · PERSIAN NLP
+  </div>
+  <h1>Persian Comment Sentiment</h1>
+  <p>Type a Persian comment — it gets normalized, cleaned, vectorized with TF-IDF, and classified as happy or sad.</p>
+</div>
+
+<!-- ===== About Project ===== -->
+<div class="glass-card about-card">
+  <div class="about-header">
+    <div class="about-icon"><svg width="20" height="20"><use href="#icon-info"/></svg></div>
+    <h3>About This Project</h3>
+  </div>
+  <p class="about-text">
+    This project performs <b>binary sentiment classification</b> on Persian comments,
+    labeling each as <b>happy</b> or <b>sad</b>. It handles real-world Persian text:
+    Finglish (Persian written in Latin letters), emojis, mixed English/Persian,
+    punctuation and common stopwords.
+  </p>
+  <p class="about-text">
+    <b>Pipeline:</b> text → emoji removal → lowercase → Persian normalization
+    (with <code>hazm.Normalizer</code>) → punctuation removal → tokenization →
+    stopword filtering (Persian + English) → Finglish-to-Persian mapping →
+    TF-IDF vectorization → <b>Logistic Regression</b> classification.
+  </p>
+  <div class="about-badges">
+    <span class="tag">Task · Binary Sentiment</span>
+    <span class="tag">Language · Persian + Finglish</span>
+    <span class="tag">Features · TF-IDF</span>
+    <span class="tag">Model · Logistic Regression</span>
+    <span class="tag">Classes · happy(0) / sad(1)</span>
+  </div>
+</div>
+
+<!-- ===== Predict + Result ===== -->
+<div class="iris-layout">
+  <div class="glass-card iris-form-card">
+    <h3>Comment Input</h3>
+    <form id="predictForm">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>Persian Comment</label>
+        <textarea name="text" class="form-input" rows="6" dir="rtl"
+                  placeholder="یک کامنت فارسی یا فینگلیش بنویس..."
+                  required>غذاش خیلی خوشمزه بود و سریع رسید</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="model-picker" style="grid-template-columns: 1fr;">
+          {% for m in models %}
+            <label class="model-option">
+              <input type="radio" name="model" value="{{ m.key }}" checked>
+              <span class="model-card">
+                <span class="model-icon"><svg width="22" height="22"><use href="#icon-{{ m.icon_key }}"/></svg></span>
+                <span class="model-name">{{ m.name }}</span>
+                <span class="model-desc">{{ m.desc }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full" id="predictBtn">
+        <span class="btn-label">Analyze Comment</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="glass-card iris-result-card">
+    <h3>Prediction Result</h3>
+    <div id="resultBox" class="result-empty">
+      <div class="empty-icon"><svg width="36" height="36"><use href="#icon-smile"/></svg></div>
+      <p>Type a comment and hit Analyze.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Live History ===== -->
+<div class="glass-card history-card">
+  <div class="history-header">
+    <h3>Recent Predictions</h3>
+    <span class="history-count" id="historyCount">{{ total_predictions }} total</span>
+  </div>
+
+  <div id="historyWrapper">
+    {% if history %}
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Comment</th>
+            <th>Result</th>
+            <th>Prob. (sad)</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          {% for h in history %}
+            <tr>
+              <td class="mono" style="max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;">
+                {{ h.text }}
+              </td>
+              <td>
+                <span class="class-pill {% if h.predicted_label == 'sad' %}danger-pill{% else %}ok-pill{% endif %}">
+                  {{ h.predicted_label }}
+                </span>
+              </td>
+              <td class="mono">
+                {% if h.probability != None %}{% widthratio h.probability 1 100 %}%{% else %}—{% endif %}
+              </td>
+              <td class="muted-cell">{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" id="emptyHistory">No predictions yet — try your first comment above.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/sentiment.js' %}"></script>
+{% endblock %}

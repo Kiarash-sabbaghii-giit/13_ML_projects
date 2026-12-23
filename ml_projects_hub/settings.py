@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'iris',
     'diabetes',
     'spam',
+    'sentiment',
 ]
 
 MIDDLEWARE = [
