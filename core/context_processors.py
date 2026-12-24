@@ -32,5 +32,13 @@ def projects_list(request):
             'icon_key': 'smile',
             'available': True,
         },
+        {
+            'name': 'Breast Cancer',
+            'name_fa': 'تشخیص سرطان سینه',
+            'slug': 'cancer',
+            'url_name': 'cancer:index',
+            'icon_key': 'shield',
+            'available': True,
+        },
     ]
     return {'PROJECTS': projects, 'CURRENT_YEAR': 2025}

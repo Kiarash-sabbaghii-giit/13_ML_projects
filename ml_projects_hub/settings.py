@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'diabetes',
     'spam',
     'sentiment',
+    'cancer',
 ]
 
 MIDDLEWARE = [

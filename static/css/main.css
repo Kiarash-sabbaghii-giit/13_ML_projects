@@ -1252,3 +1252,43 @@ textarea.form-input {
   line-height: 1.6;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
+
+/* ===== Breast Cancer — form sections ===== */
+.cancer-form-section {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.cancer-form-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.cancer-section-title {
+  font-size: 12px;
+  color: #7cc9ff;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cancer-section-title::before {
+  content: '';
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2ea8ff, #7c5aff);
+}
+.cancer-form-section .form-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.cancer-form-section .form-group {
+  margin-bottom: 10px;
+}
+.cancer-form-section .form-group label {
+  font-size: 10px;
+  margin-bottom: 4px;
+}
