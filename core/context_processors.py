@@ -1,44 +1,10 @@
 def projects_list(request):
     projects = [
-        {
-            'name': 'Iris Classification',
-            'name_fa': 'گل زنبق',
-            'slug': 'iris',
-            'url_name': 'iris:index',
-            'icon_key': 'flower',
-            'available': True,
-        },
-        {
-            'name': 'Diabetes Prediction',
-            'name_fa': 'تشخیص دیابت',
-            'slug': 'diabetes',
-            'url_name': 'diabetes:index',
-            'icon_key': 'heart',
-            'available': True,
-        },
-        {
-            'name': 'Spam Detection',
-            'name_fa': 'تشخیص اسپم',
-            'slug': 'spam',
-            'url_name': 'spam:index',
-            'icon_key': 'mail',
-            'available': True,
-        },
-        {
-            'name': 'Persian Sentiment',
-            'name_fa': 'تحلیل احساسات فارسی',
-            'slug': 'sentiment',
-            'url_name': 'sentiment:index',
-            'icon_key': 'smile',
-            'available': True,
-        },
-        {
-            'name': 'Breast Cancer',
-            'name_fa': 'تشخیص سرطان سینه',
-            'slug': 'cancer',
-            'url_name': 'cancer:index',
-            'icon_key': 'shield',
-            'available': True,
-        },
+        {'name': 'Iris Classification', 'name_fa': 'گل زنبق', 'slug': 'iris', 'url_name': 'iris:index', 'icon_key': 'flower', 'available': True},
+        {'name': 'Diabetes Prediction', 'name_fa': 'تشخیص دیابت', 'slug': 'diabetes', 'url_name': 'diabetes:index', 'icon_key': 'heart', 'available': True},
+        {'name': 'Spam Detection', 'name_fa': 'تشخیص اسپم', 'slug': 'spam', 'url_name': 'spam:index', 'icon_key': 'mail', 'available': True},
+        {'name': 'Persian Sentiment', 'name_fa': 'تحلیل احساسات فارسی', 'slug': 'sentiment', 'url_name': 'sentiment:index', 'icon_key': 'smile', 'available': True},
+        {'name': 'Breast Cancer', 'name_fa': 'تشخیص سرطان سینه', 'slug': 'cancer', 'url_name': 'cancer:index', 'icon_key': 'shield', 'available': True},
+        {'name': 'Wine Classification', 'name_fa': 'تشخیص کیفیت شراب', 'slug': 'wine', 'url_name': 'wine:index', 'icon_key': 'wine', 'available': True},
     ]
     return {'PROJECTS': projects, 'CURRENT_YEAR': 2025}

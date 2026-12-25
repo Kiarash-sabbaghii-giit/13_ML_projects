@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Wine Classification — ML Hub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> PROJECT 06 · MULTICLASS CLASSIFICATION · CHEMICAL
+  </div>
+  <h1>Wine Classification</h1>
+  <p>Enter 13 chemical features — the model predicts the wine quality class (1, 2 or 3).</p>
+</div>
+
+<!-- ===== About ===== -->
+<div class="glass-card about-card">
+  <div class="about-header">
+    <div class="about-icon"><svg width="20" height="20"><use href="#icon-info"/></svg></div>
+    <h3>About This Project</h3>
+  </div>
+  <p class="about-text">
+    This project uses the classic <b>Wine dataset</b> — 178 samples from three different
+    cultivars of Italian wine, each described by <b>13 chemical features</b>:
+    alcohol, malic acid, ash, alcalinity of ash, magnesium, total phenols,
+    flavanoids, nonflavanoid phenols, proanthocyanins, color intensity, hue,
+    OD280/OD315 ratio, and proline.
+  </p>
+  <p class="about-text">
+    The target is a <b>3-class classification</b> problem: Class 1 (low quality),
+    Class 2 (medium quality), and Class 3 (high quality). Since the features live
+    on very different scales, the input is passed through a <b>StandardScaler</b>
+    before reaching the <b>Logistic Regression</b> classifier.
+  </p>
+  <div class="about-badges">
+    <span class="tag">Dataset · 178 samples × 13 features</span>
+    <span class="tag">Task · 3-class Classification</span>
+    <span class="tag">Model · Logistic Regression</span>
+    <span class="tag">Preprocessing · StandardScaler</span>
+  </div>
+</div>
+
+<!-- ===== Predict + Result ===== -->
+<div class="iris-layout">
+  <div class="glass-card iris-form-card">
+    <h3>Chemical Features</h3>
+    <form id="predictForm">
+      {% csrf_token %}
+
+      <!-- دکمه‌های بارگذاری سریع نمونه -->
+      <div class="sample-buttons" style="display:flex; gap:10px; margin-bottom:18px;">
+        <button type="button" class="btn-ghost" id="loadClass1Btn" style="flex:1;">Load Class 1</button>
+        <button type="button" class="btn-ghost" id="loadClass2Btn" style="flex:1;">Load Class 2</button>
+        <button type="button" class="btn-ghost" id="loadClass3Btn" style="flex:1;">Load Class 3</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group"><label>Alcohol</label><input type="number" step="any" name="alcohol" value="13.2" class="form-input" required></div>
+        <div class="form-group"><label>Malic Acid</label><input type="number" step="any" name="malic_acid" value="1.78" class="form-input" required></div>
+        <div class="form-group"><label>Ash</label><input type="number" step="any" name="ash" value="2.14" class="form-input" required></div>
+        <div class="form-group"><label>Alcalinity of Ash</label><input type="number" step="any" name="alcalinity_of_ash" value="11.2" class="form-input" required></div>
+        <div class="form-group"><label>Magnesium</label><input type="number" step="any" name="magnesium" value="100" class="form-input" required></div>
+        <div class="form-group"><label>Total Phenols</label><input type="number" step="any" name="total_phenols" value="2.65" class="form-input" required></div>
+        <div class="form-group"><label>Flavanoids</label><input type="number" step="any" name="flavanoids" value="2.76" class="form-input" required></div>
+        <div class="form-group"><label>Nonflavanoid Phenols</label><input type="number" step="any" name="nonflavanoid_phenols" value="0.26" class="form-input" required></div>
+        <div class="form-group"><label>Proanthocyanins</label><input type="number" step="any" name="proanthocyanins" value="1.28" class="form-input" required></div>
+        <div class="form-group"><label>Color Intensity</label><input type="number" step="any" name="color_intensity" value="4.38" class="form-input" required></div>
+        <div class="form-group"><label>Hue</label><input type="number" step="any" name="hue" value="1.05" class="form-input" required></div>
+        <div class="form-group"><label>OD280/OD315</label><input type="number" step="any" name="od280/od315_of_diluted_wines" value="3.4" class="form-input" required></div>
+        <div class="form-group"><label>Proline</label><input type="number" step="any" name="proline" value="1050" class="form-input" required></div>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="model-picker" style="grid-template-columns: 1fr;">
+          {% for m in models %}
+            <label class="model-option">
+              <input type="radio" name="model" value="{{ m.key }}" checked>
+              <span class="model-card">
+                <span class="model-icon"><svg width="22" height="22"><use href="#icon-{{ m.icon_key }}"/></svg></span>
+                <span class="model-name">{{ m.name }}</span>
+                <span class="model-desc">{{ m.desc }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full" id="predictBtn">
+        <span class="btn-label">Run Prediction</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="glass-card iris-result-card">
+    <h3>Prediction Result</h3>
+    <div id="resultBox" class="result-empty">
+      <div class="empty-icon"><svg width="36" height="36"><use href="#icon-wine"/></svg></div>
+      <p>Enter features and run a prediction.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Live History ===== -->
+<div class="glass-card history-card">
+  <div class="history-header">
+    <h3>Recent Predictions</h3>
+    <span class="history-count" id="historyCount">{{ total_predictions }} total</span>
+  </div>
+
+  <div id="historyWrapper">
+    {% if history %}
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Features (Alcohol, Malic, Ash, Alcalinity, Mg, ...)</th>
+            <th>Class</th>
+            <th>Prob.</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          {% for h in history %}
+            <tr>
+              <td class="mono">
+                {{ h.alcohol }}, {{ h.malic_acid }}, {{ h.ash }}, {{ h.alcalinity_of_ash }},
+                {{ h.magnesium }}, {{ h.total_phenols }}, ...
+              </td>
+              <td>
+                <span class="class-pill class-{{ h.predicted_class_index }}">
+                  {{ h.predicted_label }}
+                </span>
+              </td>
+              <td class="mono">
+                {% if h.probability != None %}{% widthratio h.probability 1 100 %}%{% else %}—{% endif %}
+              </td>
+              <td class="muted-cell">{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" id="emptyHistory">No predictions yet — run your first one above.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/wine.js' %}"></script>
+{% endblock %}
