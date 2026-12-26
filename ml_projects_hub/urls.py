@@ -10,5 +10,6 @@ urlpatterns = [
     path('spam/', include('spam.urls')),
     path('sentiment/', include('sentiment.urls')),
     path('cancer/', include('cancer.urls')),
-    path('wine/', include('wine.urls')), # ← جدید
+    path('wine/', include('wine.urls')),
+    path('heart/', include('heart.urls')),
 ]

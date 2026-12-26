@@ -1306,3 +1306,31 @@ textarea.form-input {
   background: rgba(180, 100, 255, 0.15);
   color: #c89cff;
 }
+
+/* ===== Heart — form sections ===== */
+.heart-form-section {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.heart-form-section:last-of-type { border-bottom: none; padding-bottom: 0; }
+.heart-section-title {
+  font-size: 12px;
+  color: #ff9c9c;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.heart-section-title::before {
+  content: '';
+  width: 4px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ff6b6b, #d63384);
+}
+.heart-form-section .form-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.heart-form-section .form-group { margin-bottom: 10px; }

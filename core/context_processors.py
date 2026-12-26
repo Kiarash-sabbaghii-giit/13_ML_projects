@@ -6,5 +6,13 @@ def projects_list(request):
         {'name': 'Persian Sentiment', 'name_fa': 'تحلیل احساسات فارسی', 'slug': 'sentiment', 'url_name': 'sentiment:index', 'icon_key': 'smile', 'available': True},
         {'name': 'Breast Cancer', 'name_fa': 'تشخیص سرطان سینه', 'slug': 'cancer', 'url_name': 'cancer:index', 'icon_key': 'shield', 'available': True},
         {'name': 'Wine Classification', 'name_fa': 'تشخیص کیفیت شراب', 'slug': 'wine', 'url_name': 'wine:index', 'icon_key': 'wine', 'available': True},
+        {
+            'name': 'Heart Disease',
+            'name_fa': 'تشخیص بیماری قلبی',
+            'slug': 'heart',
+            'url_name': 'heart:index',
+            'icon_key': 'activity',
+            'available': True,
+        },
     ]
     return {'PROJECTS': projects, 'CURRENT_YEAR': 2025}
