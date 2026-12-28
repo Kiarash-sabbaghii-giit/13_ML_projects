@@ -22,5 +22,13 @@ def projects_list(request):
             'icon_key': 'phone',
             'available': True,
         },
+        {
+            'name': 'Churn Prediction',
+            'name_fa': 'پیش‌بینی ترک مشتری',
+            'slug': 'churn',
+            'url_name': 'churn:index',
+            'icon_key': 'user-x',
+            'available': True,
+        },
     ]
     return {'PROJECTS': projects, 'CURRENT_YEAR': 2025}

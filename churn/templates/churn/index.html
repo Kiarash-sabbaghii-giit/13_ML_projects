@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Churn Prediction — ML Hub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> PROJECT 09 · CLASSIFICATION · RETAINMENT
+  </div>
+  <h1>Bank Customer Churn Prediction</h1>
+  <p>Enter customer info — the model predicts whether they will stay or churn.</p>
+</div>
+
+<!-- ===== About ===== -->
+<div class="glass-card about-card">
+  <div class="about-header">
+    <div class="about-icon"><svg width="20" height="20"><use href="#icon-info"/></svg></div>
+    <h3>About This Project</h3>
+  </div>
+  <p class="about-text">
+    This project predicts <b>customer churn</b> for a bank — will a customer stay or
+    leave? The dataset includes demographics, account activity, and financial
+    indicators. Categorical features like Geography (France/Germany/Spain),
+    Gender (Male/Female), and the binary flags HasCrCard / IsActiveMember (Yes/No)
+    are encoded automatically by the pipeline.
+  </p>
+  <p class="about-text">
+    The model is a <b>full scikit-learn Pipeline</b> with <b>SimpleImputer</b> +
+    <b>StandardScaler</b> + <b>OneHotEncoder</b> + the best classifier from a
+    hyperparameter search across 8 algorithms (Logistic Regression, KNN, Decision Tree,
+    Random Forest, Extra Trees, Gradient Boosting, XGBoost, Naive Bayes).
+  </p>
+  <div class="about-badges">
+    <span class="tag">Dataset · Bank customers</span>
+    <span class="tag">Task · Binary Classification</span>
+    <span class="tag">Model · Best pipeline (auto)</span>
+    <span class="tag">Classes · stayed(0) / churned(1)</span>
+  </div>
+</div>
+
+<!-- ===== Predict + Result ===== -->
+<div class="iris-layout">
+  <div class="glass-card iris-form-card">
+    <h3>Customer Information</h3>
+    <form id="predictForm">
+      {% csrf_token %}
+
+      <div class="sample-buttons" style="display:flex; gap:10px; margin-bottom:18px;">
+        <button type="button" class="btn-ghost" id="loadChurnBtn" style="flex:1;">Load Churn Sample</button>
+        <button type="button" class="btn-ghost" id="loadStayBtn" style="flex:1;">Load Stay Sample</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Credit Score</label>
+          <input type="number" step="any" name="CreditScore" value="650" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Geography</label>
+          <select name="Geography" class="form-input" required>
+            <option value="France">France</option>
+            <option value="Germany">Germany</option>
+            <option value="Spain">Spain</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select name="Gender" class="form-input" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" step="any" name="Age" value="35" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Tenure (years)</label>
+          <input type="number" step="any" name="Tenure" value="5" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Balance</label>
+          <input type="number" step="any" name="Balance" value="50000" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Number of Products</label>
+          <input type="number" step="any" name="NumOfProducts" value="2" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Has Credit Card</label>
+          <select name="HasCrCard" class="form-input" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Is Active Member</label>
+          <select name="IsActiveMember" class="form-input" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estimated Salary</label>
+          <input type="number" step="any" name="EstimatedSalary" value="60000" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="model-picker" style="grid-template-columns: 1fr;">
+          {% for m in models %}
+            <label class="model-option">
+              <input type="radio" name="model" value="{{ m.key }}" checked>
+              <span class="model-card">
+                <span class="model-icon"><svg width="22" height="22"><use href="#icon-{{ m.icon_key }}"/></svg></span>
+                <span class="model-name">{{ m.name }}</span>
+                <span class="model-desc">{{ m.desc }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full" id="predictBtn">
+        <span class="btn-label">Predict Churn</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="glass-card iris-result-card">
+    <h3>Prediction Result</h3>
+    <div id="resultBox" class="result-empty">
+      <div class="empty-icon"><svg width="36" height="36"><use href="#icon-user-x"/></svg></div>
+      <p>Enter customer info and run a prediction.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== History ===== -->
+<div class="glass-card history-card">
+  <div class="history-header">
+    <h3>Recent Predictions</h3>
+    <span class="history-count" id="historyCount">{{ total_predictions }} total</span>
+  </div>
+
+  <div id="historyWrapper">
+    {% if history %}
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Age / Geography / Balance / Products / Active</th>
+            <th>Result</th>
+            <th>Prob. (churn)</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          {% for h in history %}
+            <tr>
+              <td class="mono">
+                {{ h.age }} / {{ h.geography }} / {{ h.balance }} / {{ h.num_of_products }} / {{ h.is_active_member }}
+              </td>
+              <td>
+                <span class="class-pill {% if h.predicted_label == 'churned' %}danger-pill{% else %}ok-pill{% endif %}">
+                  {{ h.predicted_label }}
+                </span>
+              </td>
+              <td class="mono">
+                {% if h.probability_churned != None %}{% widthratio h.probability_churned 1 100 %}%{% else %}—{% endif %}
+              </td>
+              <td class="muted-cell">{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" id="emptyHistory">No predictions yet — try one above.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/churn.js' %}"></script>
+{% endblock %}

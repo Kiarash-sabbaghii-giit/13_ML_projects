@@ -1,0 +1,53 @@
+{
+    "Logistic Regression": {
+        "model__solver": "lbfgs",
+        "model__class_weight": "balanced",
+        "model__C": 100
+    },
+    "KNN": {
+        "model__weights": "distance",
+        "model__p": 2,
+        "model__n_neighbors": 15,
+        "model__leaf_size": 30
+    },
+    "Decision Tree": {
+        "model__min_samples_split": 5,
+        "model__min_samples_leaf": 2,
+        "model__max_depth": 5,
+        "model__criterion": "entropy",
+        "model__class_weight": null
+    },
+    "Random Forest": {
+        "model__n_estimators": 100,
+        "model__min_samples_split": 2,
+        "model__min_samples_leaf": 2,
+        "model__max_features": "sqrt",
+        "model__max_depth": 10,
+        "model__class_weight": null
+    },
+    "Extra Trees": {
+        "model__n_estimators": 100,
+        "model__min_samples_split": 10,
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null,
+        "model__class_weight": null
+    },
+    "Gradient Boosting": {
+        "model__subsample": 0.8,
+        "model__n_estimators": 100,
+        "model__max_depth": 4,
+        "model__learning_rate": 0.05
+    },
+    "XGBoost": {
+        "model__subsample": 0.8,
+        "model__n_estimators": 200,
+        "model__min_child_weight": 5,
+        "model__max_depth": 5,
+        "model__learning_rate": 0.01,
+        "model__colsample_bytree": 0.7
+    },
+    "Naive Bayes": {
+        "model__var_smoothing": 1e-06
+    }
+}

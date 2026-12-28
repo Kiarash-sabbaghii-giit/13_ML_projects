@@ -13,4 +13,5 @@ urlpatterns = [
     path('wine/', include('wine.urls')),
     path('heart/', include('heart.urls')),
     path('phone/', include('phone.urls')),
+    path('churn/', include('churn.urls')),
 ]
