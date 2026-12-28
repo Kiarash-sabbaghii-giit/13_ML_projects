@@ -14,5 +14,13 @@ def projects_list(request):
             'icon_key': 'activity',
             'available': True,
         },
+        {
+            'name': 'Mobile Price',
+            'name_fa': 'پیش‌بینی قیمت گوشی',
+            'slug': 'phone',
+            'url_name': 'phone:index',
+            'icon_key': 'phone',
+            'available': True,
+        },
     ]
     return {'PROJECTS': projects, 'CURRENT_YEAR': 2025}

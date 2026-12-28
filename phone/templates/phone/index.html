@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Mobile Price Prediction — ML Hub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> PROJECT 08 · REGRESSION · PRICING
+  </div>
+  <h1>Mobile Price Prediction</h1>
+  <p>Enter 12 phone specifications — the model predicts the price.</p>
+</div>
+
+<!-- ===== About ===== -->
+<div class="glass-card about-card">
+  <div class="about-header">
+    <div class="about-icon"><svg width="20" height="20"><use href="#icon-info"/></svg></div>
+    <h3>About This Project</h3>
+  </div>
+  <p class="about-text">
+    This project uses a <b>Mobile Phone dataset</b> with 12 specifications:
+    weight, resolution, PPI, CPU cores, CPU frequency, internal memory, RAM,
+    rear camera, front camera, battery, thickness and sale count. The goal is to
+    predict the <b>price</b> of a phone from these specs.
+  </p>
+  <p class="about-text">
+    The model is a <b>K-Nearest Neighbors Regressor</b> wrapped in a scikit-learn
+    <b>Pipeline</b> that handles missing values (median imputation) and feature scaling
+    (StandardScaler) internally — no manual scaling required.
+  </p>
+  <div class="about-badges">
+    <span class="tag">Dataset · Mobile specifications</span>
+    <span class="tag">Task · Regression</span>
+    <span class="tag">Model · KNN Regressor</span>
+    <span class="tag">Preprocessing · Imputer + StandardScaler</span>
+  </div>
+</div>
+
+<!-- ===== Predict + Result ===== -->
+<div class="iris-layout">
+  <div class="glass-card iris-form-card">
+    <h3>Phone Specifications</h3>
+    <form id="predictForm">
+      {% csrf_token %}
+
+      <div class="sample-buttons" style="display:flex; gap:10px; margin-bottom:18px;">
+        <button type="button" class="btn-ghost" id="loadSampleBtn" style="flex:1;">Load Sample</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Sale (popularity / count)</label>
+          <input type="number" step="any" name="Sale" value="50" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Weight (g)</label>
+          <input type="number" step="any" name="weight" value="180" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Resolution (pixels, e.g. 1080×2400)</label>
+          <input type="number" step="any" name="resoloution" value="1080" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>PPI</label>
+          <input type="number" step="any" name="ppi" value="400" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>CPU Cores</label>
+          <input type="number" step="any" name="cpu core" value="8" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>CPU Frequency (GHz)</label>
+          <input type="number" step="any" name="cpu freq" value="2.4" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Internal Memory (GB)</label>
+          <input type="number" step="any" name="internal mem" value="128" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>RAM (GB)</label>
+          <input type="number" step="any" name="ram" value="8" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Rear Camera (MP)</label>
+          <input type="number" step="any" name="RearCam" value="48" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Front Camera (MP)</label>
+          <input type="number" step="any" name="Front_Cam" value="16" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Battery (mAh)</label>
+          <input type="number" step="any" name="battery" value="4500" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Thickness (mm)</label>
+          <input type="number" step="any" name="thickness" value="8.5" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="model-picker" style="grid-template-columns: 1fr;">
+          {% for m in models %}
+            <label class="model-option">
+              <input type="radio" name="model" value="{{ m.key }}" checked>
+              <span class="model-card">
+                <span class="model-icon"><svg width="22" height="22"><use href="#icon-{{ m.icon_key }}"/></svg></span>
+                <span class="model-name">{{ m.name }}</span>
+                <span class="model-desc">{{ m.desc }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full" id="predictBtn">
+        <span class="btn-label">Predict Price</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="glass-card iris-result-card">
+    <h3>Predicted Price</h3>
+    <div id="resultBox" class="result-empty">
+      <div class="empty-icon"><svg width="36" height="36"><use href="#icon-phone"/></svg></div>
+      <p>Enter specs and run a prediction.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== History ===== -->
+<div class="glass-card history-card">
+  <div class="history-header">
+    <h3>Recent Predictions</h3>
+    <span class="history-count" id="historyCount">{{ total_predictions }} total</span>
+  </div>
+
+  <div id="historyWrapper">
+    {% if history %}
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Sale / RAM / Battery / Weight / CPU</th>
+            <th>Predicted Price</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          {% for h in history %}
+            <tr>
+              <td class="mono">{{ h.sale }} / {{ h.ram }} / {{ h.battery }} / {{ h.weight }} / {{ h.cpu_core }} cores</td>
+              <td><span class="price-pill">{{ h.predicted_price }}</span></td>
+              <td class="muted-cell">{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" id="emptyHistory">No predictions yet — try one above.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/phone.js' %}"></script>
+{% endblock %}

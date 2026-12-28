@@ -1520,3 +1520,22 @@ body.home-body .app-main .home-page {
   font-size: 12px;
   opacity: 0.7;
 }
+
+/* ===== Phone price result ===== */
+.price-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, rgba(255,184,0,0.18), rgba(51,209,122,0.14));
+  color: var(--gold-soft);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-variant-numeric: tabular-nums;
+}
+.price-name {
+  font-size: 34px !important;
+  color: var(--gold-soft) !important;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}

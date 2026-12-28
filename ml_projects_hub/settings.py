@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'cancer',
     'wine',
     'heart',
+    'phone',
 ]
 
 MIDDLEWARE = [

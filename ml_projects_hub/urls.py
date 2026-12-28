@@ -12,4 +12,5 @@ urlpatterns = [
     path('cancer/', include('cancer.urls')),
     path('wine/', include('wine.urls')),
     path('heart/', include('heart.urls')),
+    path('phone/', include('phone.urls')),
 ]
