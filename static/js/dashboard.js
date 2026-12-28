@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Sidebar toggle
   const sidebar = document.getElementById('sidebar');
   const toggle = document.getElementById('sidebarToggle');
 
@@ -20,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Pause animation
   const animBtn = document.getElementById('toggleAnim');
   if (animBtn) {
     animBtn.addEventListener('click', () => {
@@ -29,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Animated counters
   document.querySelectorAll('.stat-value[data-count]').forEach(el => {
     const target = parseInt(el.dataset.count, 10);
     if (isNaN(target)) return;
@@ -37,7 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const step = Math.max(1, Math.ceil(target / 40));
     const timer = setInterval(() => {
       current += step;
-      if (current >= target) { current = target; clearInterval(timer); }
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
       el.textContent = current;
     }, 25);
   });

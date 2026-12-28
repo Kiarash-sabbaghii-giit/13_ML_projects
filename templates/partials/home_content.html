@@ -1,9 +1,8 @@
 {% load static %}
-<div class="landing-wrapper home-with-sidebar">
+<div class="landing-wrapper home-with-sidebar home-v2">
 
   <!-- ===== HERO ===== -->
   <section class="glass-card hero-card hero-glow">
-
     <div class="pill-badge">
       <span class="pulse-dot"></span>
       1 = 100 · MACHINE LEARNING · DEEP LEARNING · NLP
@@ -18,8 +17,7 @@
       A single Django-powered platform showcasing <b>100 hands-on projects</b> across
       <b>Machine Learning</b>, <b>Deep Learning</b>, <b>Natural Language Processing</b>,
       Computer Vision and Data Science — from classic Iris classification to neural
-      networks and transformers. Each project ships with a production-ready model,
-      an interactive UI, and a full notebook pipeline.
+      networks and transformers.
     </p>
 
     <div class="stats-row">
@@ -29,111 +27,186 @@
       </div>
       <div class="stat">
         <div class="stat-value" data-count="4">0</div>
-        <div class="stat-label">DOMAINS · ML / DL / NLP / CV</div>
+        <div class="stat-label">DOMAINS</div>
       </div>
       <div class="stat">
-        <div class="stat-value" data-count="3">0</div>
-        <div class="stat-label">MODELS IN PROJECT 1</div>
+        <div class="stat-value" data-count="7">0</div>
+        <div class="stat-label">LIVE NOW</div>
       </div>
     </div>
 
     <div class="hero-actions">
       {% if user.is_authenticated %}
-        <a href="{% url 'core:dashboard' %}" class="btn-primary btn-glow">
-          <svg width="16" height="16" style="margin-right:6px"><use href="#icon-rocket"/></svg>
-          Enter Dashboard
-        </a>
+        <a href="{% url 'core:dashboard' %}" class="btn-primary btn-glow">Enter Dashboard</a>
         <a href="{% url 'iris:index' %}" class="btn-ghost">Open Project 01</a>
       {% else %}
-        <a href="{% url 'accounts:login' %}" class="btn-primary btn-glow">
-          <svg width="16" height="16" style="margin-right:6px"><use href="#icon-rocket"/></svg>
-          Enter the Hub
-        </a>
+        <a href="{% url 'accounts:login' %}" class="btn-primary btn-glow">Enter the Hub</a>
         <a href="{% url 'accounts:register' %}" class="btn-ghost">Create Account</a>
       {% endif %}
       <button class="btn-ghost" id="toggleAnim">Pause Animation</button>
     </div>
 
     <div class="hero-footer">
-      <span>Canvas 2D</span> • <span>Particle System</span> • <span>GPU Accelerated</span> • <span>Django + SQLite</span>
+      <span>Canvas 2D</span> • <span>Particle System</span> • <span>GPU Accelerated</span>
     </div>
   </section>
 
-  <!-- ===== DOMAINS ===== -->
+  <!-- ===== LIVE PROJECTS ===== -->
   <section class="section-block">
     <div class="section-head">
-      <div class="pill-badge">
-        <span class="pulse-dot"></span> WHAT'S INSIDE
-      </div>
-      <h2 class="section-title">Four Domains. One Platform.</h2>
-      <p class="section-sub">
-        Every project is curated, documented and deployable — covering the full spectrum of modern AI.
-      </p>
+      <div class="pill-badge"><span class="pulse-dot"></span> LIVE PROJECTS</div>
+      <h2 class="section-title">What's Running Today</h2>
+      <p class="section-sub">Seven end-to-end ML projects already deployed.</p>
     </div>
 
-    <div class="domain-grid">
-      <div class="glass-card domain-card" style="animation-delay:.05s">
-        <div class="domain-icon">
-          <svg width="24" height="24"><use href="#icon-chart"/></svg>
+    <div class="project-showcase-grid">
+      <a href="{% url 'iris:index' %}" class="glass-card showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-icon"><svg width="20" height="20"><use href="#icon-flower"/></svg></div>
+          <div class="showcase-num">01</div>
         </div>
-        <h3>Machine Learning</h3>
-        <p>Classic supervised &amp; unsupervised algorithms — regression, clustering, ensembles.</p>
-        <span class="tag">30+ projects</span>
-      </div>
+        <h3>Iris Classification</h3>
+        <p>Predict flower species with KNN, Logistic Regression and XGBoost.</p>
+        <div class="showcase-tags"><span class="mini-tag">KNN</span><span class="mini-tag">XGBoost</span></div>
+      </a>
 
-      <div class="glass-card domain-card" style="animation-delay:.12s">
-        <div class="domain-icon">
-          <svg width="24" height="24"><use href="#icon-brain"/></svg>
+      <a href="{% url 'diabetes:index' %}" class="glass-card showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-icon"><svg width="20" height="20"><use href="#icon-heart"/></svg></div>
+          <div class="showcase-num">02</div>
         </div>
-        <h3>Deep Learning</h3>
-        <p>Neural networks, CNNs, RNNs, transformers and generative models.</p>
-        <span class="tag">25+ projects</span>
-      </div>
+        <h3>Diabetes Prediction</h3>
+        <p>Clinical risk prediction with XGBoost + internal StandardScaler.</p>
+        <div class="showcase-tags"><span class="mini-tag">XGBoost</span><span class="mini-tag">Scaler</span></div>
+      </a>
 
-      <div class="glass-card domain-card" style="animation-delay:.19s">
-        <div class="domain-icon">
-          <svg width="24" height="24"><use href="#icon-info"/></svg>
+      <a href="{% url 'spam:index' %}" class="glass-card showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-icon"><svg width="20" height="20"><use href="#icon-mail"/></svg></div>
+          <div class="showcase-num">03</div>
         </div>
-        <h3>Natural Language Processing</h3>
-        <p>Text classification, sentiment analysis, embeddings, LLM-powered apps.</p>
-        <span class="tag">25+ projects</span>
-      </div>
+        <h3>Spam Detection</h3>
+        <p>NLP text classification with custom preprocessing and TF-IDF.</p>
+        <div class="showcase-tags"><span class="mini-tag">TF-IDF</span><span class="mini-tag">NLP</span></div>
+      </a>
 
-      <div class="glass-card domain-card" style="animation-delay:.26s">
-        <div class="domain-icon">
-          <svg width="24" height="24"><use href="#icon-check"/></svg>
+      <a href="{% url 'sentiment:index' %}" class="glass-card showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-icon"><svg width="20" height="20"><use href="#icon-smile"/></svg></div>
+          <div class="showcase-num">04</div>
         </div>
-        <h3>Computer Vision</h3>
-        <p>Image classification, object detection, segmentation and OCR.</p>
-        <span class="tag">20+ projects</span>
+        <h3>Persian Sentiment</h3>
+        <p>Bilingual Persian/Finglish sentiment analysis with custom normalization.</p>
+        <div class="showcase-tags"><span class="mini-tag">Hazm</span><span class="mini-tag">Logistic</span></div>
+      </a>
+
+      <a href="{% url 'cancer:index' %}" class="glass-card showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-icon"><svg width="20" height="20"><use href="#icon-shield"/></svg></div>
+          <div class="showcase-num">05</div>
+        </div>
+        <h3>Breast Cancer</h3>
+        <p>Medical diagnosis on Wisconsin dataset with XGBoost.</p>
+        <div class="showcase-tags"><span class="mini-tag">XGBoost</span><span class="mini-tag">Medical</span></div>
+      </a>
+
+      <a href="{% url 'wine:index' %}" class="glass-card showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-icon"><svg width="20" height="20"><use href="#icon-wine"/></svg></div>
+          <div class="showcase-num">06</div>
+        </div>
+        <h3>Wine Classification</h3>
+        <p>3-class quality prediction from 13 chemical features.</p>
+        <div class="showcase-tags"><span class="mini-tag">Pipeline</span><span class="mini-tag">3-Class</span></div>
+      </a>
+
+      <a href="{% url 'heart:index' %}" class="glass-card showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-icon"><svg width="20" height="20"><use href="#icon-activity"/></svg></div>
+          <div class="showcase-num">07</div>
+        </div>
+        <h3>Heart Disease</h3>
+        <p>Cardiovascular risk prediction with auto one-hot encoding.</p>
+        <div class="showcase-tags"><span class="mini-tag">LR + XGB</span><span class="mini-tag">Medical</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CONCEPTS ===== -->
+  <section class="section-block">
+    <div class="section-head">
+      <div class="pill-badge"><span class="pulse-dot"></span> UNDER THE HOOD</div>
+      <h2 class="section-title">Core ML Concepts You'll Master</h2>
+    </div>
+
+    <div class="concept-grid">
+      <div class="glass-card concept-card">
+        <div class="concept-num">01</div>
+        <h3>Data Preprocessing</h3>
+        <p>Normalization with <b>StandardScaler</b>, encoding categorical features, cleaning data.</p>
+      </div>
+      <div class="glass-card concept-card">
+        <div class="concept-num">02</div>
+        <h3>Feature Engineering</h3>
+        <p>TF-IDF vectorization for text, one-hot encoding, domain-driven selection.</p>
+      </div>
+      <div class="glass-card concept-card">
+        <div class="concept-num">03</div>
+        <h3>Model Pipelines</h3>
+        <p>Scikit-learn <b>Pipeline</b> objects bundle preprocessing + model together.</p>
+      </div>
+      <div class="glass-card concept-card">
+        <div class="concept-num">04</div>
+        <h3>Class Imbalance</h3>
+        <p><b>class_weight='balanced'</b> reweights loss for skewed datasets.</p>
+      </div>
+      <div class="glass-card concept-card">
+        <div class="concept-num">05</div>
+        <h3>Model Comparison</h3>
+        <p>Compare Logistic Regression, XGBoost, SVM and Naive Bayes side-by-side.</p>
+      </div>
+      <div class="glass-card concept-card">
+        <div class="concept-num">06</div>
+        <h3>Evaluation & Probability</h3>
+        <p>Confidence scores via <b>predict_proba</b> and cross-validation.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== HOW IT WORKS ===== -->
+  <!-- ===== PIPELINE ===== -->
   <section class="section-block">
     <div class="section-head">
-      <div class="pill-badge">
-        <span class="pulse-dot"></span> HOW IT WORKS
-      </div>
-      <h2 class="section-title">Three Steps. Infinite Possibilities.</h2>
+      <div class="pill-badge"><span class="pulse-dot"></span> THE ML PIPELINE</div>
+      <h2 class="section-title">From Raw Data to Live Prediction</h2>
     </div>
 
-    <div class="steps-grid">
-      <div class="glass-card step-card" style="animation-delay:.05s">
-        <div class="step-number">01</div>
-        <h3>Explore</h3>
-        <p>Pick a project from the sidebar — each one comes with an interactive UI and live inference.</p>
+    <div class="pipeline-flow">
+      <div class="pipeline-step glass-card">
+        <div class="pipeline-icon"><svg width="20" height="20"><use href="#icon-chart"/></svg></div>
+        <div class="pipeline-label">01 · Explore</div>
+        <h4>EDA & Visualization</h4>
+        <p>Understand data shape and distributions before modeling.</p>
       </div>
-      <div class="glass-card step-card" style="animation-delay:.15s">
-        <div class="step-number">02</div>
-        <h3>Test</h3>
-        <p>Enter your own features, compare model predictions and inspect confidence scores.</p>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step glass-card">
+        <div class="pipeline-icon"><svg width="20" height="20"><use href="#icon-check"/></svg></div>
+        <div class="pipeline-label">02 · Preprocess</div>
+        <h4>Clean & Transform</h4>
+        <p>Scale features, encode categories, vectorize text.</p>
       </div>
-      <div class="glass-card step-card" style="animation-delay:.25s">
-        <div class="step-number">03</div>
-        <h3>Learn</h3>
-        <p>Every project ships with a full notebook: EDA, training, evaluation and model serialization.</p>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step glass-card">
+        <div class="pipeline-icon"><svg width="20" height="20"><use href="#icon-brain"/></svg></div>
+        <div class="pipeline-label">03 · Train</div>
+        <h4>Fit & Compare</h4>
+        <p>Train multiple algorithms and compare with cross-validation.</p>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step glass-card">
+        <div class="pipeline-icon"><svg width="20" height="20"><use href="#icon-rocket"/></svg></div>
+        <div class="pipeline-label">04 · Deploy</div>
+        <h4>Serve as API</h4>
+        <p>Serialize with joblib and expose via Django.</p>
       </div>
     </div>
   </section>
@@ -142,26 +215,14 @@
   <div class="marquee-wrap glass-card">
     <div class="marquee">
       <div class="marquee-track">
-        <span>Scikit-learn</span><span>•</span>
-        <span>XGBoost</span><span>•</span>
-        <span>TensorFlow</span><span>•</span>
-        <span>PyTorch</span><span>•</span>
-        <span>Hugging Face</span><span>•</span>
-        <span>Pandas</span><span>•</span>
-        <span>NumPy</span><span>•</span>
-        <span>Django</span><span>•</span>
-        <span>SQLite</span><span>•</span>
-        <span>Joblib</span><span>•</span>
-        <span>Scikit-learn</span><span>•</span>
-        <span>XGBoost</span><span>•</span>
-        <span>TensorFlow</span><span>•</span>
-        <span>PyTorch</span><span>•</span>
-        <span>Hugging Face</span><span>•</span>
-        <span>Pandas</span><span>•</span>
-        <span>NumPy</span><span>•</span>
-        <span>Django</span><span>•</span>
-        <span>SQLite</span><span>•</span>
-        <span>Joblib</span><span>•</span>
+        <span>Scikit-learn</span><span>•</span><span>XGBoost</span><span>•</span>
+        <span>TensorFlow</span><span>•</span><span>PyTorch</span><span>•</span>
+        <span>Hugging Face</span><span>•</span><span>Pandas</span><span>•</span>
+        <span>NumPy</span><span>•</span><span>Django</span><span>•</span>
+        <span>Scikit-learn</span><span>•</span><span>XGBoost</span><span>•</span>
+        <span>TensorFlow</span><span>•</span><span>PyTorch</span><span>•</span>
+        <span>Hugging Face</span><span>•</span><span>Pandas</span><span>•</span>
+        <span>NumPy</span><span>•</span><span>Django</span><span>•</span>
       </div>
     </div>
   </div>
