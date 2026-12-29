@@ -30,5 +30,13 @@ def projects_list(request):
             'icon_key': 'user-x',
             'available': True,
         },
+        {
+            'name': 'Social Ads',
+            'name_fa': 'تبلیغات شبکه اجتماعی',
+            'slug': 'social_ads',
+            'url_name': 'social_ads:index',
+            'icon_key': 'users',
+            'available': True,
+        },
     ]
     return {'PROJECTS': projects, 'CURRENT_YEAR': 2025}

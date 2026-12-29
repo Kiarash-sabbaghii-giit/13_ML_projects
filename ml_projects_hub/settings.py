@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'heart',
     'phone',
     'churn',
+    'social_ads',
 ]
 
 MIDDLEWARE = [

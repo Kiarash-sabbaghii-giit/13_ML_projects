@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Social Ads Prediction — ML Hub{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="pill-badge">
+    <span class="pulse-dot"></span> PROJECT 10 · CLASSIFICATION · MARKETING
+  </div>
+  <h1>Social Network Ads Purchase Prediction</h1>
+  <p>Enter user info — the model predicts whether they will purchase the product.</p>
+</div>
+
+<!-- ===== About ===== -->
+<div class="glass-card about-card">
+  <div class="about-header">
+    <div class="about-icon"><svg width="20" height="20"><use href="#icon-info"/></svg></div>
+    <h3>About This Project</h3>
+  </div>
+  <p class="about-text">
+    This project predicts whether a user will <b>purchase a product</b> based on
+    their social network ad data. The input features are <b>Gender</b>,
+    <b>Age</b>, and <b>Estimated Salary</b>.
+  </p>
+  <p class="about-text">
+    The model is a <b>Support Vector Machine (SVM)</b> wrapped in a scikit-learn
+    <b>Pipeline</b> with StandardScaler. It was selected as the best model after
+    comparing 14 algorithms (Logistic Regression, KNN, Decision Trees, Random Forest,
+    XGBoost, Gradient Boosting, SVM, Naive Bayes, etc.) with GridSearchCV.
+  </p>
+  <div class="about-badges">
+    <span class="tag">Dataset · Social Network Ads</span>
+    <span class="tag">Task · Binary Classification</span>
+    <span class="tag">Model · SVM (Best)</span>
+    <span class="tag">Classes · not_purchased(0) / purchased(1)</span>
+  </div>
+</div>
+
+<!-- ===== Predict + Result ===== -->
+<div class="iris-layout">
+  <div class="glass-card iris-form-card">
+    <h3>User Information</h3>
+    <form id="predictForm">
+      {% csrf_token %}
+
+      <div class="sample-buttons" style="display:flex; gap:10px; margin-bottom:18px;">
+        <button type="button" class="btn-ghost" id="loadBuyBtn" style="flex:1;">Load Buyer Sample</button>
+        <button type="button" class="btn-ghost" id="loadNotBuyBtn" style="flex:1;">Load Non-Buyer Sample</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Gender</label>
+          <select name="gender" class="form-input" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" step="any" name="age" value="30" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Salary</label>
+          <input type="number" step="any" name="salary" value="50000" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="model-picker" style="grid-template-columns: 1fr;">
+          {% for m in models %}
+            <label class="model-option">
+              <input type="radio" name="model" value="{{ m.key }}" checked>
+              <span class="model-card">
+                <span class="model-icon"><svg width="22" height="22"><use href="#icon-{{ m.icon_key }}"/></svg></span>
+                <span class="model-name">{{ m.name }}</span>
+                <span class="model-desc">{{ m.desc }}</span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full" id="predictBtn">
+        <span class="btn-label">Predict Purchase</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="glass-card iris-result-card">
+    <h3>Prediction Result</h3>
+    <div id="resultBox" class="result-empty">
+      <div class="empty-icon"><svg width="36" height="36"><use href="#icon-users"/></svg></div>
+      <p>Enter user info and run a prediction.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== History ===== -->
+<div class="glass-card history-card">
+  <div class="history-header">
+    <h3>Recent Predictions</h3>
+    <span class="history-count" id="historyCount">{{ total_predictions }} total</span>
+  </div>
+
+  <div id="historyWrapper">
+    {% if history %}
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Gender / Age / Salary</th>
+            <th>Result</th>
+            <th>Prob. (buy)</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          {% for h in history %}
+            <tr>
+              <td class="mono">{{ h.gender }} / {{ h.age }} / {{ h.salary }}</td>
+              <td>
+                <span class="class-pill {% if h.predicted_label == 'purchased' %}ok-pill{% else %}danger-pill{% endif %}">
+                  {{ h.predicted_label }}
+                </span>
+              </td>
+              <td class="mono">
+                {% if h.probability_purchased != None %}{% widthratio h.probability_purchased 1 100 %}%{% else %}—{% endif %}
+              </td>
+              <td class="muted-cell">{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" id="emptyHistory">No predictions yet — try one above.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/social_ads.js' %}"></script>
+{% endblock %}
