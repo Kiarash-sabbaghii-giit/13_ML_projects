@@ -1,0 +1,17 @@
+# ============================================================
+# ML Hub — Git Ignore
+# Ignore everything except .env (and this .gitignore itself)
+# ============================================================
+
+# Ignore everything
+*
+
+# Don't ignore these
+!.gitignore
+!.env
+
+# (اختیاری) اگر می‌خواهی فایل‌های خاصی هم commit شوند،
+# خط زیر را از کامنت دربیاور و مسیرشان را اضافه کن:
+# !manage.py
+# !requirements.txt
+# !README.md
