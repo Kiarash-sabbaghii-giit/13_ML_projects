@@ -507,7 +507,7 @@ Open http://127.0.0.1:8000 🚀
 🎬 Demo
 A quick walkthrough of ML Hub — the home page, project cards, and a live prediction.
 
-https://./demo.gif
+![Demo](demo.gif)
 
 </div>
 <div align="left">
